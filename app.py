@@ -8,9 +8,9 @@ from datetime import date, datetime
 from email.message import EmailMessage
 from functools import wraps
 from pathlib import Path
-from dotenv import load_dotenv
+#from dotenv import load_dotenv
 
-load_dotenv()
+#load_dotenv()
 
 import psycopg
 from flask import (Flask, abort, flash, make_response, redirect, render_template,
