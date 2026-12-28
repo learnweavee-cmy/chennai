@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Student Registration | CFRSI{% endblock %}
+{% from "_student_fields.html" import student_fields %}
+{% block content %}<section class="form-page"><div class="form-intro"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h1>Student<br><em>registration.</em></h1><p>Complete the form to apply for the CFRSI AI or ML training batch. Fields marked * are required.</p><div class="mini-facts"><span>3 months</span><span>540 learning hours</span><span>Zero-fee classroom training</span></div></div>
+<form class="form-card" method="post" id="registration-form">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}"><div class="form-heading"><div><span class="eyebrow">APPLICATION FORM</span><h2>Your details</h2></div><span class="required-note">* Required</span></div>
+<div class="form-grid">
+{{ student_fields(form, counselling, genders, qualifications) }}
+<label>Program *<select name="batch" required id="batch-select"><option value="">Select a program</option>{% for code,name,desc in batches %}<option value="{{ code }}" {% if (form.get('batch') or request.args.get('batch'))==code %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+<label class="wide password-field">Create dashboard password *<input type="password" name="password" minlength="8" required autocomplete="new-password"><small>At least 8 characters. Use this with your email to sign in and track your application.</small></label>
+<label class="consent wide"><input type="checkbox" name="consent" required><span>I confirm that the information provided is accurate and consent to CFRSI using it to process this application. *</span></label>
+</div><button class="btn btn-primary submit-btn" type="submit">Submit registration <span>↗</span></button><p class="privacy-note">Your registration is stored securely by CFRSI. A unique registration ID will be shown after submission.</p></form></section>{% endblock %}

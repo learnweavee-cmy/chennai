@@ -1,0 +1,55 @@
+{% macro student_fields(v, counselling, genders, qualifications) %} {% macro
+text(name, label, type='text', hint='', extra='') %}
+<label>
+  {{ label }} *
+  <input
+    type="{{ type }}"
+    name="{{ name }}"
+    required
+    value="{{ v.get(name) or '' }}"
+    {{
+    extra|safe
+    }}
+  />
+  {% if hint %}
+  <small>{{ hint }}</small>
+  {% endif %}
+</label>
+{% endmacro %} {% macro choice(name, label, options) %}
+<label>
+  {{ label }} *
+  <select name="{{ name }}" required>
+    <option value="">Select</option>
+
+    {% for o in options %} {% if v.get(name) == o %}
+    <option value="{{ o }}" selected>{{ o }}</option>
+    {% else %}
+    <option value="{{ o }}">{{ o }}</option>
+    {% endif %} {% endfor %}
+  </select>
+</label>
+{% endmacro %} {{ text('full_name', 'Aspirant Name') }} {{
+choice('counselling_status', 'Counselling Completed / Not Completed',
+counselling) }} {{ text('mobile', 'Aspirant Mobile Number', 'tel', '',
+'inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}"') }} {{
+text('skillfy_mobile', 'Mobile number registered on the Skillfy App', 'tel') }}
+{{ text('email', 'Aspirant E-mail ID', 'email') }} {% set dob =
+v.get('date_of_birth') %}
+
+<label>
+  Date of Birth (as in 10th certificate) *
+  <input
+    name="date_of_birth"
+    required
+    placeholder="01/Jun/2004"
+    pattern="[0-9]{2}/[A-Za-z]{3}/[0-9]{4}"
+    value="{{ dob|dmy if dob and dob is not string else dob or '' }}"
+  />
+  <small>Format DD/MMM/YYYY. Verify against the certificate.</small>
+</label>
+
+{{ text('batch_start_date', 'Batch Start Date', 'date', 'Age is calculated from
+this date.') }} {{ choice('gender', 'Gender', genders) }} {{
+choice('qualification', 'Higher Qualification (pass certificate at Batch Start
+Date)', qualifications) }} {{ text('college_name', 'College Name') }} {%
+endmacro %}
